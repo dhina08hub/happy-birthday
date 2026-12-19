@@ -247,5 +247,98 @@
         document.querySelectorAll('.flame').forEach(function (f) { f.classList.add('off'); });
         document.querySelectorAll('.smoke').forEach(function (s) { s.classList.add('rise'); });
         document.getElementById('cakeTitle').textContent = 'Yay! Wish Made! 🎉';
-        document.getElementById('cakeSubtitle').textContent = 'May every
-    
+        document.getElementById('cakeSubtitle').textContent = 'May every wish in your heart come true 💙✨';
+        document.getElementById('micStatus').textContent = '';
+        document.getElementById('micBtn').style.display = 'none';
+        document.getElementById('cakeBtn').textContent = 'Open Your Letter 💌';
+        launchConfetti();
+      } else {
+        goToStep(3, false);
+      }
+    }
+
+    function startMic() {
+      var status = document.getElementById('micStatus');
+      if (candlesOut || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Mic unavailable — just tap the cake or button! 🎂';
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        micStream = stream;
+        var audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        var source = audioCtx.createMediaStreamSource(stream);
+        var analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        var data = new Uint8Array(analyser.frequencyBinCount);
+        status.textContent = 'Listening... blow softly into your phone mic! 💨';
+        document.getElementById('micBtn').style.display = 'none';
+        function check() {
+          if (candlesOut || !micStream) return;
+          analyser.getByteFrequencyData(data);
+          var sum = 0;
+          for (var i = 0; i < data.length; i++) sum += data[i];
+          if (sum / data.length > 45) { blowOutCandles(); return; }
+          requestAnimationFrame(check);
+        }
+        check();
+      }).catch(function () {
+        status.textContent = 'Mic blocked — just tap the cake or button! 🎂';
+      });
+    }
+
+    var particlesContainer = document.getElementById('particles');
+    var emojis = ['💙', '🐶', '🐾', '✨', '🎈', '🌟', '🎉', '🦋', '🤍'];
+    setInterval(function () {
+      var el = document.createElement('div');
+      el.className = 'particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      particlesContainer.appendChild(el);
+      setTimeout(function () { el.remove(); }, 11000);
+    }, 550);
+
+    var canvas = document.getElementById('confetti');
+    var ctx = canvas.getContext('2d');
+    var pieces = [];
+    var animating = false;
+    var colors = ['#38bdf8', '#0ea5e9', '#60a5fa', '#bae6fd', '#e0f2fe', '#818cf8'];
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function launchConfetti() {
+      for (var i = 0; i < 110; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 120,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 3 + 2
+        });
+      }
+      if (!animating) updateConfetti();
+    }
+
+    function updateConfetti() {
+      animating = true;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = pieces.length - 1; i >= 0; i--) {
+        var p = pieces[i];
+        p.y += p.speed;
+        p.x += Math.sin(p.d) * 1.2;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.y > canvas.height) pieces.splice(i, 1);
+      }
+      if (pieces.length > 0) requestAnimationFrame(updateConfetti);
+      else animating = false;
+    }
+  </script>
+</body>
+</html>
