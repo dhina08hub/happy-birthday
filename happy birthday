@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Floating Background Hearts/Particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Glass Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .cake {
+      font-size: 64px;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fbcfe8, #fde68a, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Hidden Letter */
+    .message-box {
+      display: none;
+      margin-top: 25px;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      line-height: 1.7;
+      color: #f1f5f9;
+      font-size: 0.98rem;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .signature {
+      margin-top: 15px;
+      text-align: right;
+      font-weight: 600;
+      color: #fbcfe8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+  <div class="particles" id="particles"></div>
+
+  <div class="card">
+    <div class="cake">🎂</div>
+    <!-- Edit Name Here -->
+    <h1>Happy Birthday, Friend!</h1>
+    <p class="subtitle">I made a small surprise just for you today ✨</p>
+    
+    <button class="btn" id="openBtn" onclick="revealWish()">Open Your Wish 🎁</button>
+
+    <div class="message-box" id="messageBox">
+      <!-- Edit Message Here -->
+      <p>
+        Even when time moves fast and we don't talk every day, you are still someone I truly appreciate and remember.
+      </p>
+      <br />
+      <p>
+        Wishing you peace, genuine happiness, good health, and everything your heart quietly hopes for. May this new year bring you endless smiles and unforgettable memories.
+      </p>
+      <div class="signature">— With love, Dhinakar</div>
+    </div>
+  </div>
+
+  <script>
+    // Floating Emojis Background
+    const particlesContainer = document.getElementById('particles');
+    const emojis = ['✨', '🎈', '💖', '🌟', '🎉'];
+
+    function createParticle() {
+      const el = document.createElement('div');
+      el.classList.add('particle');
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      particlesContainer.appendChild(el);
+
+      setTimeout(() => el.remove(), 11000);
+    }
+    setInterval(createParticle, 500);
+
+    // Reveal Message + Confetti
+    function revealWish() {
+      document.getElementById('messageBox').style.display = 'block';
+      document.getElementById('openBtn').innerText = 'Celebrate Again 🎉';
+      launchConfetti();
+    }
+
+    // Lightweight Confetti Engine
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confettiPieces = [];
+    const colors = ['#ec4899', '#8b5cf6', '#fde047', '#38bdf8', '#4ade80'];
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 120,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 10,
+          speed: Math.random() * 3 + 2
+        });
+      }
+      if (!animating) updateConfetti();
+    }
+
+    let animating = false;
+    function updateConfetti() {
+      animating = true;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiPieces.forEach((p, idx) => {
+        p.y += p.speed;
+        p.x += Math.sin(p.d) * 1.2;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.y > canvas.height) {
+          confettiPieces.splice(idx, 1);
+        }
+      });
+
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(updateConfetti);
+      } else {
+        animating = false;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
