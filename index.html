@@ -51,7 +51,7 @@
     .card {
       position: relative;
       z-index: 2;
-      background: rgba(14, 34, 61, 0.6);
+      background: rgba(14, 34, 61, 0.62);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(125, 211, 252, 0.28);
@@ -174,6 +174,103 @@
       filter: drop-shadow(0 10px 18px rgba(56, 189, 248, 0.35));
     }
 
+    /* Interactive Blow-Out Cake */
+    .cake-wrap {
+      position: relative;
+      width: 150px;
+      height: 120px;
+      margin: 10px auto 18px;
+      cursor: pointer;
+    }
+
+    .cake-base {
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      width: 120px;
+      height: 55px;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .cake-icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      background: #e0f2fe;
+      border-radius: 12px 12px 6px 6px;
+    }
+
+    .candles {
+      position: absolute;
+      bottom: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+    }
+
+    .candle {
+      position: relative;
+      width: 10px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        45deg,
+        #f8fafc,
+        #f8fafc 5px,
+        #7dd3fc 5px,
+        #7dd3fc 10px
+      );
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle at bottom, #fff7ed 15%, #facc15 55%, #f97316 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+      animation: flicker 0.6s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.off {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      box-shadow: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.rise {
+      animation: smokeUp 1.4s ease forwards;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      to { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.9; transform: translateX(-50%) translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-32px) scale(1.4); }
+    }
+
     @keyframes dogBounce {
       0%, 100% { transform: translateY(0) rotate(-4deg); }
       50% { transform: translateY(-10px) rotate(4deg); }
@@ -201,20 +298,32 @@
     .subtitle {
       font-size: 0.98rem;
       color: #bae6fd;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       line-height: 1.6;
       opacity: 0.95;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
     .btn {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #ffffff;
       border: none;
-      padding: 13px 28px;
-      font-size: 1rem;
+      padding: 13px 26px;
+      font-size: 0.98rem;
       font-weight: 600;
       border-radius: 50px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
       transition: all 0.25s ease;
     }
@@ -224,7 +333,25 @@
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.6);
     }
 
-    /* Message Box */
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.4);
+    }
+
+    .mic-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #7dd3fc;
+      min-height: 20px;
+    }
+
+    /* Message Box & Typewriter Cursor */
     .message-box {
       margin: 16px 0 22px;
       text-align: left;
@@ -235,11 +362,23 @@
       line-height: 1.75;
       color: #e0f2fe;
       font-size: 0.97rem;
+      min-height: 110px;
       box-shadow: inset 0 0 24px rgba(14, 165, 233, 0.08);
     }
 
-    .message-box p + p {
-      margin-top: 12px;
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #7dd3fc;
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
     }
 
     .sticker-footer {
@@ -293,32 +432,49 @@
       <button class="btn" onclick="goToStep(2, true)">Open Step 1 🐾</button>
     </div>
 
-    <!-- Step 2: Gift Box & Cake -->
+    <!-- Step 2: Interactive Cake Candle Blow-Out (Real Mic + Tap) -->
     <div class="step" id="step2">
-      <div class="sticker-row">
-        <div class="sticker">🧸</div>
-        <div class="sticker main">🎁</div>
-        <div class="sticker">🐾</div>
+      <div class="cake-wrap" onclick="blowOutCandles()">
+        <div class="candles">
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke">💨</div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke">💨</div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke">💨</div>
+          </div>
+        </div>
+        <div class="cake-base">
+          <div class="cake-icing"></div>
+        </div>
       </div>
-      <h1>Make a Wish, Saro!</h1>
-      <p class="subtitle">
-        Close your eyes for a second and tap below to open your birthday letter... ✨
+
+      <h1 id="cakeTitle">Make a Wish, Saro!</h1>
+      <p class="subtitle" id="cakeSubtitle">
+        Close your eyes, blow into your mic, or tap the cake to blow out the candles... ✨
       </p>
-      <button class="btn" onclick="goToStep(3, false)">Open Gift 🎂</button>
+      <div class="btn-group">
+        <button class="btn btn-secondary" id="micBtn" onclick="enableMicBlow()">Use Mic to Blow 🎤</button>
+        <button class="btn" id="cakeBtn" onclick="blowOutCandles()">Tap to Blow 💨</button>
+      </div>
+      <div class="mic-status" id="micStatus"></div>
     </div>
 
-    <!-- Step 3: Heartfelt Message Part 1 -->
+    <!-- Step 3: Heartfelt Message Part 1 (Typewriter) -->
     <div class="step" id="step3">
       <div class="dog-badge">🐕💙</div>
       <div class="message-box">
-        <p>
-          Even though we haven't spoken in a while, the place you hold in my heart hasn't changed. ❤️🥺 There are some people we don't talk to often, but the affection we have for them never fades. 💗✨ Every single day that passes without speaking to you, thoughts of you keep coming back to me. 🫂💭
-        </p>
+        <span id="type3"></span><span class="cursor" id="cur3"></span>
       </div>
       <button class="btn" onclick="goToStep(4, false)">Next Message 💌</button>
     </div>
 
-    <!-- Step 4: Heartfelt Message Part 2 -->
+    <!-- Step 4: Heartfelt Message Part 2 (Typewriter) -->
     <div class="step" id="step4">
       <div class="sticker-row">
         <div class="sticker">🐶</div>
@@ -326,25 +482,29 @@
         <div class="sticker">🎈</div>
       </div>
       <div class="message-box">
-        <p>
-          I hope this day turns out to be truly special for you. 🎂🎉 I wholeheartedly wish that you find all the happiness and peace you are looking for. 🌸❤️ No matter what situation we are in, the fact that there is someone here genuinely wishing the best for you will never change. 🤍🕊️
-        </p>
+        <span id="type4"></span><span class="cursor" id="cur4"></span>
       </div>
       <button class="btn" onclick="goToStep(5, true)">Final Surprise 🎉</button>
     </div>
 
-    <!-- Step 5: Final Wish & Signature -->
+    <!-- Step 5: Final Wish, Signature & Reply Button -->
     <div class="step" id="step5">
       <div class="dog-badge">🐶🥳</div>
       <h1>Happy Birthday, Saro! 💙</h1>
       <div class="message-box">
-        <p>
-          Happy Birthday! 🎂🥳❤️ May your life always be filled with happiness, love, peace, and endless beautiful moments. 🌍✨🫶
-        </p>
+        <span id="type5"></span><span class="cursor" id="cur5"></span>
         <div class="sticker-footer">🐶 💙 🎂 🎉 🕊️ ✨</div>
         <div class="signature">— Dhina</div>
       </div>
-      <button class="btn" onclick="launchConfetti()">Celebrate Again 🎉</button>
+      <div class="btn-group">
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/919363481542?text=Thank%20you%20so%20much%20Dhina%20for%20the%20cute%20birthday%20wish!%20%F0%9F%92%99%F0%9F%90%B6"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Send me a smile 💙</a>
+        <button class="btn" onclick="launchConfetti()">Celebrate Again 🎉</button>
+      </div>
     </div>
 
     <!-- Progress Dots -->
@@ -402,76 +562,7 @@
       }
     }
 
-    // One-by-One Step Navigation
-    function goToStep(stepNumber, fireConfetti) {
-      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
-
-      document.getElementById('step' + stepNumber).classList.add('active');
-      document.getElementById('dot' + stepNumber).classList.add('active');
-
-      // Start music gently on first tap if not already playing
-      if (stepNumber === 2 && !isPlaying) {
-        toggleMusic();
-      }
-
-      if (fireConfetti) {
-        launchConfetti();
-      }
-    }
-
-    // Lightweight Blue-Themed Confetti Engine
-    const canvas = document.getElementById('confetti');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    let confettiPieces = [];
-    const colors = ['#38bdf8', '#0ea5e9', '#60a5fa', '#bae6fd', '#e0f2fe', '#818cf8'];
-
-    function launchConfetti() {
-      for (let i = 0; i < 130; i++) {
-        confettiPieces.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height - canvas.height,
-          r: Math.random() * 6 + 4,
-          d: Math.random() * 120,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speed: Math.random() * 3 + 2
-        });
-      }
-      if (!animating) updateConfetti();
-    }
-
-    let animating = false;
-    function updateConfetti() {
-      animating = true;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      confettiPieces.forEach((p, idx) => {
-        p.y += p.speed;
-        p.x += Math.sin(p.d) * 1.2;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (p.y > canvas.height) {
-          confettiPieces.splice(idx, 1);
-        }
-      });
-
-      if (confettiPieces.length > 0) {
-        requestAnimationFrame(updateConfetti);
-      } else {
-        animating = false;
-      }
-    }
-
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
-  </script>
-</body>
-</html>
+    // Typewriter Messages
+    const messages = {
+      3: "Even though we haven't spoken in a while, the place you hold in my heart hasn't changed. ❤️🥺 There are some people we don't talk to often, but the affection we have for them never fades. 💗✨ Every single day that passes
+    
