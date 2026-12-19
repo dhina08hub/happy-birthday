@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday! ✨</title>
+  <title>Happy Birthday, Saro! 💙✨</title>
   <style>
     * {
       margin: 0;
@@ -14,16 +14,16 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
-      color: #ffffff;
+      background: linear-gradient(135deg, #061326, #0a2540, #0d3b66, #1b4965);
+      color: #f0f9ff;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
+      overflow-x: hidden;
       padding: 20px;
     }
 
-    /* Floating Background Hearts/Particles */
+    /* Floating Background Stickers & Particles */
     .particles {
       position: fixed;
       inset: 0;
@@ -37,100 +37,179 @@
       bottom: -50px;
       font-size: 20px;
       animation: floatUp linear infinite;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      20% { opacity: 0.8; }
-      80% { opacity: 0.6; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
     }
 
     /* Glass Card */
     .card {
       position: relative;
       z-index: 2;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      padding: 40px 30px;
-      max-width: 500px;
+      background: rgba(14, 34, 61, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 26px;
+      padding: 36px 26px;
+      max-width: 520px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      transition: transform 0.3s ease;
+      box-shadow: 0 24px 60px rgba(0, 12, 36, 0.65);
     }
 
-    .cake {
-      font-size: 64px;
-      margin-bottom: 15px;
+    /* Top Music Button */
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(14, 165, 233, 0.4);
+      transform: scale(1.04);
+    }
+
+    .music-btn.playing {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Corner Stickers */
+    .sticker-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sticker {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 18px;
+      padding: 8px 12px;
+      font-size: 28px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      animation: wiggle 2.6s infinite ease-in-out;
+    }
+
+    .sticker.main {
+      font-size: 54px;
+      padding: 10px 18px;
+      border-radius: 24px;
       animation: bounce 2s infinite ease-in-out;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .sticker:nth-child(3) {
+      animation-delay: 0.5s;
     }
 
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
     }
 
     h1 {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #fbcfe8, #fde68a, #93c5fd);
+      font-size: 2.15rem;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #60a5fa, #bae6fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      letter-spacing: 0.3px;
     }
 
     .subtitle {
-      font-size: 1rem;
-      color: #cbd5e1;
-      margin-bottom: 25px;
+      font-size: 0.98rem;
+      color: #bae6fd;
+      margin-bottom: 24px;
+      opacity: 0.9;
     }
 
     .btn {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
       border: none;
-      padding: 14px 28px;
+      padding: 14px 30px;
       font-size: 1rem;
       font-weight: 600;
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
       transition: all 0.3s ease;
     }
 
     .btn:hover {
       transform: scale(1.05);
-      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.6);
     }
 
-    /* Hidden Letter */
+    /* Hidden Message Box */
     .message-box {
       display: none;
-      margin-top: 25px;
+      margin-top: 24px;
       text-align: left;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      line-height: 1.7;
-      color: #f1f5f9;
-      font-size: 0.98rem;
+      background: rgba(6, 20, 42, 0.65);
+      padding: 22px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      line-height: 1.75;
+      color: #e0f2fe;
+      font-size: 0.97rem;
       animation: fadeIn 0.8s ease forwards;
+      box-shadow: inset 0 0 24px rgba(14, 165, 233, 0.08);
+    }
+
+    .message-box p + p {
+      margin-top: 14px;
+    }
+
+    .sticker-footer {
+      text-align: center;
+      font-size: 24px;
+      margin-top: 14px;
+      letter-spacing: 6px;
     }
 
     .signature {
-      margin-top: 15px;
+      margin-top: 14px;
       text-align: right;
-      font-weight: 600;
-      color: #fbcfe8;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #7dd3fc;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -144,34 +223,46 @@
 </head>
 <body>
 
+  <!-- Floating Music Toggle Button -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <span id="musicIcon">🎵</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
+
   <canvas id="confetti"></canvas>
   <div class="particles" id="particles"></div>
 
   <div class="card">
-    <div class="cake">🎂</div>
-    <!-- Edit Name Here -->
-    <h1>Happy Birthday, Friend!</h1>
-    <p class="subtitle">I made a small surprise just for you today ✨</p>
-    
+    <div class="sticker-row">
+      <div class="sticker">🧸</div>
+      <div class="sticker main">🎂</div>
+      <div class="sticker">🎁</div>
+    </div>
+
+    <h1>Happy Birthday, Saro! 💙</h1>
+    <p class="subtitle">A special little wish made just for you today ✨</p>
+
     <button class="btn" id="openBtn" onclick="revealWish()">Open Your Wish 🎁</button>
 
     <div class="message-box" id="messageBox">
-      <!-- Edit Message Here -->
       <p>
-        Even when time moves fast and we don't talk every day, you are still someone I truly appreciate and remember.
+        Even though we haven't spoken in a while, the place you hold in my heart hasn't changed. ❤️🥺 There are some people we don't talk to often, but the affection we have for them never fades. 💗✨ Every single day that passes without speaking to you, thoughts of you keep coming back to me. 🫂💭
       </p>
-      <br />
       <p>
-        Wishing you peace, genuine happiness, good health, and everything your heart quietly hopes for. May this new year bring you endless smiles and unforgettable memories.
+        I hope this day turns out to be truly special for you. 🎂🎉 I wholeheartedly wish that you find all the happiness and peace you are looking for. 🌸❤️ No matter what situation we are in, the fact that there is someone here genuinely wishing the best for you will never change. 🤍🕊️
       </p>
-      <div class="signature">— With love, Dhinakar</div>
+      <p>
+        Happy Birthday! 🎂🥳❤️ May your life always be filled with happiness, love, peace, and endless beautiful moments. 🌍✨🫶
+      </p>
+      <div class="sticker-footer">💙 🎂 🎉 🕊️ ✨</div>
+      <div class="signature">— Dhina</div>
     </div>
   </div>
 
   <script>
-    // Floating Emojis Background
+    // Floating Blue Theme Stickers & Particles
     const particlesContainer = document.getElementById('particles');
-    const emojis = ['✨', '🎈', '💖', '🌟', '🎉'];
+    const emojis = ['💙', '✨', '🎈', '🌟', '🎉', '🦋', '💫', '🤍'];
 
     function createParticle() {
       const el = document.createElement('div');
@@ -179,38 +270,102 @@
       el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
       el.style.left = Math.random() * 100 + 'vw';
       el.style.animationDuration = (Math.random() * 5 + 6) + 's';
-      el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      el.style.fontSize = (Math.random() * 14 + 16) + 'px';
       particlesContainer.appendChild(el);
-
       setTimeout(() => el.remove(), 11000);
     }
-    setInterval(createParticle, 500);
+    setInterval(createParticle, 450);
 
-    // Reveal Message + Confetti
+    // Built-in Gentle "Happy Birthday" Melody (Web Audio API - No external MP3 needed!)
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const melody = [
+      // note freq, duration (ms)
+      [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [349.23, 450], [329.63, 900],
+      [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [392.00, 450], [349.23, 900],
+      [261.63, 300], [261.63, 150], [523.25, 450], [440.00, 450], [349.23, 450], [329.63, 450], [293.66, 700],
+      [466.16, 300], [466.16, 150], [440.00, 450], [349.23, 450], [392.00, 450], [349.23, 950]
+    ];
+
+    function playNote(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration / 1000);
+    }
+
+    function playMelodyLoop(index = 0) {
+      if (!isPlaying) return;
+      const [freq, dur] = melody[index];
+      playNote(freq, dur);
+      melodyTimer = setTimeout(() => {
+        playMelodyLoop((index + 1) % melody.length);
+      }, dur + 60);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (!isPlaying) {
+        isPlaying = true;
+        btn.classList.add('playing');
+        icon.innerText = '⏸️';
+        label.innerText = 'Pause Music';
+        playMelodyLoop(0);
+      } else {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        btn.classList.remove('playing');
+        icon.innerText = '🎵';
+        label.innerText = 'Play Music';
+      }
+    }
+
+    // Reveal Message + Confetti + Auto-play Music
     function revealWish() {
       document.getElementById('messageBox').style.display = 'block';
       document.getElementById('openBtn').innerText = 'Celebrate Again 🎉';
       launchConfetti();
+      if (!isPlaying) {
+        toggleMusic();
+      }
     }
 
-    // Lightweight Confetti Engine
+    // Lightweight Blue-Themed Confetti Engine
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
     let confettiPieces = [];
-    const colors = ['#ec4899', '#8b5cf6', '#fde047', '#38bdf8', '#4ade80'];
+    const colors = ['#38bdf8', '#0ea5e9', '#60a5fa', '#bae6fd', '#e0f2fe', '#818cf8'];
 
     function launchConfetti() {
-      for (let i = 0; i < 120; i++) {
+      for (let i = 0; i < 130; i++) {
         confettiPieces.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height - canvas.height,
           r: Math.random() * 6 + 4,
           d: Math.random() * 120,
           color: colors[Math.floor(Math.random() * colors.length)],
-          tilt: Math.random() * 10 - 10,
           speed: Math.random() * 3 + 2
         });
       }
@@ -249,3 +404,4 @@
   </script>
 </body>
 </html>
+
