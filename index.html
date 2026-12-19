@@ -28,9 +28,9 @@
     .card {
       position: relative;
       z-index: 10;
-      background: rgba(14, 34, 61, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(14, 34, 61, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(125, 211, 252, 0.3);
       border-radius: 26px;
       padding: 36px 26px;
@@ -45,7 +45,6 @@
       border: 1px solid rgba(125, 211, 252, 0.45);
       color: #e0f2fe; padding: 10px 16px; border-radius: 999px;
       font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; gap: 6px;
     }
     .music-btn.playing { background: linear-gradient(135deg, #0284c7, #2563eb); }
     .step { display: none; }
@@ -90,7 +89,6 @@
       border-radius: 50px; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
-      -webkit-tap-highlight-color: transparent;
     }
     .btn-secondary { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.45); box-shadow: none; }
     .btn-whatsapp { background: linear-gradient(135deg, #10b981, #059669); }
@@ -110,11 +108,7 @@
     <source src="song.mp3" type="audio/mpeg">
   </audio>
 
-  <button type="button" class="music-btn" id="musicBtn">
-    <span id="musicIcon">🎵</span>
-    <span id="musicLabel">Play Music</span>
-  </button>
-
+  <button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
   <canvas id="confetti"></canvas>
   <div class="particles" id="particles"></div>
 
@@ -123,11 +117,11 @@
       <div class="dog-badge">🐶</div>
       <h1>Woof! Hey Saro! 💙</h1>
       <p class="subtitle">A cute little puppy brought a special birthday surprise just for you today! 🐾🎁</p>
-      <button type="button" class="btn" id="startBtn">Open Step 1 🐾</button>
+      <button type="button" class="btn" onclick="goToStep(2, true)">Open Step 1 🐾</button>
     </div>
 
     <div class="step" id="step2">
-      <div class="cake-wrap" id="cakeArea">
+      <div class="cake-wrap" onclick="blowOutCandles()">
         <div class="candles">
           <div class="candle"><div class="flame"></div><div class="smoke">💨</div></div>
           <div class="candle"><div class="flame"></div><div class="smoke">💨</div></div>
@@ -138,8 +132,8 @@
       <h1 id="cakeTitle">Make a Wish, Saro!</h1>
       <p class="subtitle" id="cakeSubtitle">Close your eyes, blow into your mic, or tap the cake to blow out the candles... ✨</p>
       <div class="btn-group">
-        <button type="button" class="btn btn-secondary" id="micBtn">Use Mic to Blow 🎤</button>
-        <button type="button" class="btn" id="cakeBtn">Tap to Blow 💨</button>
+        <button type="button" class="btn btn-secondary" id="micBtn" onclick="startMic()">Use Mic to Blow 🎤</button>
+        <button type="button" class="btn" id="cakeBtn" onclick="blowOutCandles()">Tap to Blow 💨</button>
       </div>
       <div class="mic-status" id="micStatus"></div>
     </div>
@@ -147,7 +141,7 @@
     <div class="step" id="step3">
       <div class="dog-badge">🐕💙</div>
       <div class="message-box"><span id="type3"></span></div>
-      <button type="button" class="btn" id="next3Btn">Next Message 💌</button>
+      <button type="button" class="btn" onclick="goToStep(4, false)">Next Message 💌</button>
     </div>
 
     <div class="step" id="step4">
@@ -157,7 +151,7 @@
         <div class="sticker">🎈</div>
       </div>
       <div class="message-box"><span id="type4"></span></div>
-      <button type="button" class="btn" id="next4Btn">Final Surprise 🎉</button>
+      <button type="button" class="btn" onclick="goToStep(5, true)">Final Surprise 🎉</button>
     </div>
 
     <div class="step" id="step5">
@@ -170,7 +164,7 @@
       </div>
       <div class="btn-group">
         <a class="btn btn-whatsapp" href="https://wa.me/919363481542?text=Thank%20you%20so%20much%20Dhina%20for%20the%20cute%20birthday%20wish!%20%F0%9F%92%99%F0%9F%90%B6" target="_blank" rel="noopener noreferrer">Send me a smile 💙</a>
-        <button type="button" class="btn" id="celebrateBtn">Celebrate Again 🎉</button>
+        <button type="button" class="btn" onclick="launchConfetti()">Celebrate Again 🎉</button>
       </div>
     </div>
 
@@ -178,5 +172,80 @@
       <div class="dot active" id="dot1"></div>
       <div class="dot" id="dot2"></div>
       <div class="dot" id="dot3"></div>
-      <div class
-        
+      <div class="dot" id="dot4"></div>
+      <div class="dot" id="dot5"></div>
+    </div>
+  </div>
+
+  <script>
+    var isPlaying = false;
+    var candlesOut = false;
+    var micStream = null;
+    var timers = {};
+    var messages = {
+      3: "Even though we haven't spoken in a while, the place you hold in my heart hasn't changed. ❤️🥺 There are some people we don't talk to often, but the affection we have for them never fades. 💗✨ Every single day that passes without speaking to you, thoughts of you keep coming back to me. 🫂💭",
+      4: "I hope this day turns out to be truly special for you. 🎂🎉 I wholeheartedly wish that you find all the happiness and peace you are looking for. 🌸❤️ No matter what situation we are in, the fact that there is someone here genuinely wishing the best for you will never change. 🤍🕊️",
+      5: "Happy Birthday! 🎂🥳❤️ May your life always be filled with happiness, love, peace, and endless beautiful moments. 🌍✨🫶"
+    };
+
+    function goToStep(num, confetti) {
+      var steps = document.querySelectorAll('.step');
+      var dots = document.querySelectorAll('.dot');
+      for (var i = 0; i < steps.length; i++) steps[i].classList.remove('active');
+      for (var j = 0; j < dots.length; j++) dots[j].classList.remove('active');
+      document.getElementById('step' + num).classList.add('active');
+      document.getElementById('dot' + num).classList.add('active');
+      if (num === 2 && !isPlaying) toggleMusic();
+      if (messages[num]) startTypewriter(num);
+      if (confetti) launchConfetti();
+    }
+
+    function toggleMusic() {
+      var bgMusic = document.getElementById('bgMusic');
+      var btn = document.getElementById('musicBtn');
+      if (!isPlaying) {
+        bgMusic.play().then(function () {
+          isPlaying = true;
+          btn.classList.add('playing');
+          btn.textContent = '⏸️ Pause Music';
+        }).catch(function () {});
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        btn.classList.remove('playing');
+        btn.textContent = '🎵 Play Music';
+      }
+    }
+
+    function startTypewriter(step) {
+      var target = document.getElementById('type' + step);
+      if (!target) return;
+      if (timers[step]) clearInterval(timers[step]);
+      target.textContent = '';
+      var chars = Array.from(messages[step]);
+      var idx = 0;
+      timers[step] = setInterval(function () {
+        if (idx < chars.length) {
+          target.textContent += chars[idx++];
+        } else {
+          clearInterval(timers[step]);
+        }
+      }, 28);
+    }
+
+    function stopMic() {
+      if (micStream) {
+        micStream.getTracks().forEach(function (t) { t.stop(); });
+        micStream = null;
+      }
+    }
+
+    function blowOutCandles() {
+      if (!candlesOut) {
+        candlesOut = true;
+        stopMic();
+        document.querySelectorAll('.flame').forEach(function (f) { f.classList.add('off'); });
+        document.querySelectorAll('.smoke').forEach(function (s) { s.classList.add('rise'); });
+        document.getElementById('cakeTitle').textContent = 'Yay! Wish Made! 🎉';
+        document.getElementById('cakeSubtitle').textContent = 'May every
+    
