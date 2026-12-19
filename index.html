@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Saro! 💙✨</title>
+  <title>Happy Birthday, Saro! 💙🐶✨</title>
   <style>
     * {
       margin: 0;
@@ -51,10 +51,10 @@
     .card {
       position: relative;
       z-index: 2;
-      background: rgba(14, 34, 61, 0.55);
+      background: rgba(14, 34, 61, 0.6);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(125, 211, 252, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.28);
       border-radius: 26px;
       padding: 36px 26px;
       max-width: 520px;
@@ -95,13 +95,50 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
     }
 
-    /* Corner Stickers */
+    /* Step Screens */
+    .step {
+      display: none;
+      animation: fadeSlide 0.6s ease forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Progress Dots */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(125, 211, 252, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 99px;
+      background: #38bdf8;
+    }
+
+    /* Stickers & Cute Dog */
     .sticker-row {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .sticker {
@@ -118,15 +155,28 @@
     }
 
     .sticker.main {
-      font-size: 54px;
-      padding: 10px 18px;
-      border-radius: 24px;
+      font-size: 62px;
+      padding: 12px 20px;
+      border-radius: 26px;
       animation: bounce 2s infinite ease-in-out;
       background: rgba(56, 189, 248, 0.18);
     }
 
     .sticker:nth-child(3) {
-      animation-delay: 0.5s;
+      animation-delay: 0.4s;
+    }
+
+    .dog-badge {
+      font-size: 72px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: dogBounce 1.8s infinite ease-in-out;
+      filter: drop-shadow(0 10px 18px rgba(56, 189, 248, 0.35));
+    }
+
+    @keyframes dogBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
     }
 
     @keyframes bounce {
@@ -140,8 +190,8 @@
     }
 
     h1 {
-      font-size: 2.15rem;
-      margin-bottom: 8px;
+      font-size: 2.05rem;
+      margin-bottom: 10px;
       background: linear-gradient(90deg, #e0f2fe, #7dd3fc, #60a5fa, #bae6fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -152,20 +202,21 @@
       font-size: 0.98rem;
       color: #bae6fd;
       margin-bottom: 24px;
-      opacity: 0.9;
+      line-height: 1.6;
+      opacity: 0.95;
     }
 
     .btn {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #ffffff;
       border: none;
-      padding: 14px 30px;
+      padding: 13px 28px;
       font-size: 1rem;
       font-weight: 600;
       border-radius: 50px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     .btn:hover {
@@ -173,24 +224,22 @@
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.6);
     }
 
-    /* Hidden Message Box */
+    /* Message Box */
     .message-box {
-      display: none;
-      margin-top: 24px;
+      margin: 16px 0 22px;
       text-align: left;
-      background: rgba(6, 20, 42, 0.65);
-      padding: 22px 20px;
+      background: rgba(6, 20, 42, 0.68);
+      padding: 20px 18px;
       border-radius: 18px;
       border: 1px solid rgba(125, 211, 252, 0.25);
       line-height: 1.75;
       color: #e0f2fe;
       font-size: 0.97rem;
-      animation: fadeIn 0.8s ease forwards;
       box-shadow: inset 0 0 24px rgba(14, 165, 233, 0.08);
     }
 
     .message-box p + p {
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .sticker-footer {
@@ -201,16 +250,11 @@
     }
 
     .signature {
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: right;
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: #7dd3fc;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     canvas {
@@ -223,6 +267,11 @@
 </head>
 <body>
 
+  <!-- Your Own MP3 Song (upload song.mp3 to the same GitHub folder as index.html) -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
   <!-- Floating Music Toggle Button -->
   <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
     <span id="musicIcon">🎵</span>
@@ -233,36 +282,86 @@
   <div class="particles" id="particles"></div>
 
   <div class="card">
-    <div class="sticker-row">
-      <div class="sticker">🧸</div>
-      <div class="sticker main">🎂</div>
-      <div class="sticker">🎁</div>
+
+    <!-- Step 1: Cute Dog Greeting -->
+    <div class="step active" id="step1">
+      <div class="dog-badge">🐶</div>
+      <h1>Woof! Hey Saro! 💙</h1>
+      <p class="subtitle">
+        A cute little puppy brought a special birthday surprise just for you today! 🐾🎁
+      </p>
+      <button class="btn" onclick="goToStep(2, true)">Open Step 1 🐾</button>
     </div>
 
-    <h1>Happy Birthday, Saro! 💙</h1>
-    <p class="subtitle">A special little wish made just for you today ✨</p>
-
-    <button class="btn" id="openBtn" onclick="revealWish()">Open Your Wish 🎁</button>
-
-    <div class="message-box" id="messageBox">
-      <p>
-        Even though we haven't spoken in a while, the place you hold in my heart hasn't changed. ❤️🥺 There are some people we don't talk to often, but the affection we have for them never fades. 💗✨ Every single day that passes without speaking to you, thoughts of you keep coming back to me. 🫂💭
+    <!-- Step 2: Gift Box & Cake -->
+    <div class="step" id="step2">
+      <div class="sticker-row">
+        <div class="sticker">🧸</div>
+        <div class="sticker main">🎁</div>
+        <div class="sticker">🐾</div>
+      </div>
+      <h1>Make a Wish, Saro!</h1>
+      <p class="subtitle">
+        Close your eyes for a second and tap below to open your birthday letter... ✨
       </p>
-      <p>
-        I hope this day turns out to be truly special for you. 🎂🎉 I wholeheartedly wish that you find all the happiness and peace you are looking for. 🌸❤️ No matter what situation we are in, the fact that there is someone here genuinely wishing the best for you will never change. 🤍🕊️
-      </p>
-      <p>
-        Happy Birthday! 🎂🥳❤️ May your life always be filled with happiness, love, peace, and endless beautiful moments. 🌍✨🫶
-      </p>
-      <div class="sticker-footer">💙 🎂 🎉 🕊️ ✨</div>
-      <div class="signature">— Dhina</div>
+      <button class="btn" onclick="goToStep(3, false)">Open Gift 🎂</button>
     </div>
+
+    <!-- Step 3: Heartfelt Message Part 1 -->
+    <div class="step" id="step3">
+      <div class="dog-badge">🐕💙</div>
+      <div class="message-box">
+        <p>
+          Even though we haven't spoken in a while, the place you hold in my heart hasn't changed. ❤️🥺 There are some people we don't talk to often, but the affection we have for them never fades. 💗✨ Every single day that passes without speaking to you, thoughts of you keep coming back to me. 🫂💭
+        </p>
+      </div>
+      <button class="btn" onclick="goToStep(4, false)">Next Message 💌</button>
+    </div>
+
+    <!-- Step 4: Heartfelt Message Part 2 -->
+    <div class="step" id="step4">
+      <div class="sticker-row">
+        <div class="sticker">🐶</div>
+        <div class="sticker main">🎂</div>
+        <div class="sticker">🎈</div>
+      </div>
+      <div class="message-box">
+        <p>
+          I hope this day turns out to be truly special for you. 🎂🎉 I wholeheartedly wish that you find all the happiness and peace you are looking for. 🌸❤️ No matter what situation we are in, the fact that there is someone here genuinely wishing the best for you will never change. 🤍🕊️
+        </p>
+      </div>
+      <button class="btn" onclick="goToStep(5, true)">Final Surprise 🎉</button>
+    </div>
+
+    <!-- Step 5: Final Wish & Signature -->
+    <div class="step" id="step5">
+      <div class="dog-badge">🐶🥳</div>
+      <h1>Happy Birthday, Saro! 💙</h1>
+      <div class="message-box">
+        <p>
+          Happy Birthday! 🎂🥳❤️ May your life always be filled with happiness, love, peace, and endless beautiful moments. 🌍✨🫶
+        </p>
+        <div class="sticker-footer">🐶 💙 🎂 🎉 🕊️ ✨</div>
+        <div class="signature">— Dhina</div>
+      </div>
+      <button class="btn" onclick="launchConfetti()">Celebrate Again 🎉</button>
+    </div>
+
+    <!-- Progress Dots -->
+    <div class="dots">
+      <div class="dot active" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+      <div class="dot" id="dot4"></div>
+      <div class="dot" id="dot5"></div>
+    </div>
+
   </div>
 
   <script>
-    // Floating Blue Theme Stickers & Particles
+    // Floating Blue Theme Stickers & Cute Paw Particles
     const particlesContainer = document.getElementById('particles');
-    const emojis = ['💙', '✨', '🎈', '🌟', '🎉', '🦋', '💫', '🤍'];
+    const emojis = ['💙', '🐶', '🐾', '✨', '🎈', '🌟', '🎉', '🦋', '🤍'];
 
     function createParticle() {
       const el = document.createElement('div');
@@ -276,76 +375,48 @@
     }
     setInterval(createParticle, 450);
 
-    // Built-in Gentle "Happy Birthday" Melody (Web Audio API - No external MP3 needed!)
-    let audioCtx = null;
+    // Own MP3 Song Player
+    const bgMusic = document.getElementById('bgMusic');
     let isPlaying = false;
-    let melodyTimer = null;
-
-    const melody = [
-      // note freq, duration (ms)
-      [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [349.23, 450], [329.63, 900],
-      [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [392.00, 450], [349.23, 900],
-      [261.63, 300], [261.63, 150], [523.25, 450], [440.00, 450], [349.23, 450], [329.63, 450], [293.66, 700],
-      [466.16, 300], [466.16, 150], [440.00, 450], [349.23, 450], [392.00, 450], [349.23, 950]
-    ];
-
-    function playNote(freq, duration) {
-      if (!audioCtx || !isPlaying) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration / 1000);
-    }
-
-    function playMelodyLoop(index = 0) {
-      if (!isPlaying) return;
-      const [freq, dur] = melody[index];
-      playNote(freq, dur);
-      melodyTimer = setTimeout(() => {
-        playMelodyLoop((index + 1) % melody.length);
-      }, dur + 60);
-    }
 
     function toggleMusic() {
       const btn = document.getElementById('musicBtn');
       const icon = document.getElementById('musicIcon');
       const label = document.getElementById('musicLabel');
 
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-
       if (!isPlaying) {
-        isPlaying = true;
-        btn.classList.add('playing');
-        icon.innerText = '⏸️';
-        label.innerText = 'Pause Music';
-        playMelodyLoop(0);
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          btn.classList.add('playing');
+          icon.innerText = '⏸️';
+          label.innerText = 'Pause Music';
+        }).catch(() => {
+          console.log('Tap Play Music to start song.mp3');
+        });
       } else {
+        bgMusic.pause();
         isPlaying = false;
-        clearTimeout(melodyTimer);
         btn.classList.remove('playing');
         icon.innerText = '🎵';
         label.innerText = 'Play Music';
       }
     }
 
-    // Reveal Message + Confetti + Auto-play Music
-    function revealWish() {
-      document.getElementById('messageBox').style.display = 'block';
-      document.getElementById('openBtn').innerText = 'Celebrate Again 🎉';
-      launchConfetti();
-      if (!isPlaying) {
+    // One-by-One Step Navigation
+    function goToStep(stepNumber, fireConfetti) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+
+      document.getElementById('step' + stepNumber).classList.add('active');
+      document.getElementById('dot' + stepNumber).classList.add('active');
+
+      // Start music gently on first tap if not already playing
+      if (stepNumber === 2 && !isPlaying) {
         toggleMusic();
+      }
+
+      if (fireConfetti) {
+        launchConfetti();
       }
     }
 
@@ -404,4 +475,3 @@
   </script>
 </body>
 </html>
-
